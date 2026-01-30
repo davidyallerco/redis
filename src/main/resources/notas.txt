@@ -1,0 +1,24 @@
+--ejecuta
+docker-compose up -d
+--verificar si funciona
+docker exec -it nombreContenedor redis-cli
+--si tiene clave mejor pon asi:
+  --opcion A
+  docker exec -it container_redis_cache redis-cli
+  auth redes123
+  --opcion B
+  docker exec -it nombreContenedor redis-cli -a redes123
+--Escribe ping
+ping
+...respondera PONG quiere decir que esta bien.
+
+================docker-compose.yml=============================
+services:
+  cache:
+    image: redis:6.2-alpine
+    container_name: container_redis_cache
+    #restart: always
+    ports:
+      - "6379:6379"
+    command: redis-server --loglevel warning --requirepass redes123
+===============================================================
